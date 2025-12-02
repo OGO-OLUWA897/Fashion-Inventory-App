@@ -1,4 +1,4 @@
-**Fashion Inventory Dashboard**
+# Fashion Inventory Dashboard
 This project is the frontend component of the Fashion Inventory application, built using the Angular CLI.
 
 **🚀 Quick Start (Development)**
@@ -11,7 +11,7 @@ You must have Node.js and npm installed on your machine.
 Navigate to the project root and install the necessary libraries:
 npm install
 
-# or simply
+or simply
 npm i
 
 2. Start the Development Server
@@ -69,3 +69,4 @@ Angular CLI Documentation
 For more detailed command references and an overview of the tools:
 
 Angular CLI Overview and Command Reference
+
