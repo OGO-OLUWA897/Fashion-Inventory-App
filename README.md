@@ -1,72 +1,80 @@
-# Fashion Inventory Dashboard
-This project is the frontend component of the Fashion Inventory application, built using the Angular CLI.
+# Fashion Inventory App
 
-**🚀 Quick Start (Development)**
-These steps will help you set up and run the application in a local development environment.
+A product catalogue and stock-tracking system for fashion retail, with an Angular frontend and an authenticated Flask REST API backed by MongoDB.
 
-**Prerequisites**
-You must have Node.js and npm installed on your machine.
+## Features
 
-1. Install Dependencies
-Navigate to the project root and install the necessary libraries:
+- Product catalogue with full CRUD operations
+- Stock movement tracking
+- User registration and login with bcrypt-hashed passwords
+- JWT-protected API endpoints (1-hour access tokens)
+- Data import tooling and a sample product dataset (`zara.csv`)
+- API tester script for exercising endpoints during development
+
+## Tech Stack
+
+| Layer | Technology |
+| --- | --- |
+| Frontend | Angular (Angular CLI), TypeScript |
+| Backend | Python, Flask, Flask-CORS |
+| Database | MongoDB (PyMongo) |
+| Auth | Flask-JWT-Extended, Flask-Bcrypt |
+| Data | pandas |
+
+## Project Structure
+
+```text
+Fashion-Inventory-App/
+├── Frontend/
+│   └── inventory-app/        # Angular application
+└── fashion_inventory_api/
+    ├── app.py                # Flask API (auth, products, stock movements)
+    ├── utils.py              # Database helpers and validation
+    ├── data_importer.py      # Dataset import
+    ├── api_tester.py         # Endpoint test script
+    ├── zara.csv              # Sample product data
+    └── requirements.txt
+```
+
+## Getting Started
+
+### Backend
+
+```bash
+git clone https://github.com/OGO-OLUWA897/Fashion-Inventory-App.git
+cd Fashion-Inventory-App/fashion_inventory_api
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+pip install -r requirements.txt
+```
+
+Set your environment variables (MongoDB connection and a strong `JWT_SECRET_KEY`) in a `.env` file, then run:
+
+```bash
+python app.py
+```
+
+### Frontend
+
+```bash
+cd ../Frontend/inventory-app
 npm install
-
-or simply
-npm i
-
-2. Start the Development Server
-Run the following command to compile the application and launch the local server:
-
-Bash
-
 ng serve
-The application will automatically open in your browser at http://localhost:4200/. The app will automatically reload if you change any of the source files.
+```
 
-📦 Build and Deployment
-Build for Production
-To create a production-ready build, run the following command. The output artifacts will be stored in the dist/ directory.
+Open http://localhost:4200/ in your browser.
 
-Bash
+## API Overview
 
-ng build
-# Alternatively, using the defined script:
-npm run build:prod
-Serve the Application
-Once built, the contents of the /dist/inventory-dashboard folder must be hosted by a static file server (such as Nginx, Apache, or a dedicated Node server).
+| Method | Endpoint | Description | Auth |
+| --- | --- | --- | --- |
+| GET | `/` | Health check and database status | No |
+| POST | `/api/auth/register` | Register a user | No |
+| POST | `/api/auth/login` | Log in and receive a JWT | No |
+| GET | `/api/products` | List products | No |
 
-A common way to test the production build locally is using a tool like http-server:
+Additional product and stock-movement endpoints are implemented in `fashion_inventory_api/app.py`.
 
-Bash
+## Author
 
-npm run serve:prod
-🧪 Testing
-Running Unit Tests
-Execute unit tests using the Karma test runner:
-
-Bash
-
-ng test
-Running End-to-End Tests
-For end-to-end (e2e) testing, use the following command (you must configure a framework like Cypress or Protractor yourself):
-
-Bash
-
-ng e2e
-⚙️ Additional Resources
-Code Scaffolding
-Use the Angular CLI to generate new components, services, pipes, and more:
-
-Bash
-
-ng generate component component-name
-# Example: ng generate component products/list
-For a complete list of available options, use the help command:
-
-Bash
-
-ng generate --help
-Angular CLI Documentation
-For more detailed command references and an overview of the tools:
-
-Angular CLI Overview and Command Reference
-
+**Kolipe Ogo-Oluwa Emmanuel** — [GitHub](https://github.com/OGO-OLUWA897)
